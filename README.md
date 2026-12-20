@@ -5,7 +5,7 @@ Klymb Vibe Code Hackathon 2026, Problem 1: **Which five records, or fewer, prove
 - **Live:** https://context-war-one.vercel.app (try-it page at `/`)
 - **API:** `POST https://context-war-one.vercel.app/api/context-war`
 - **Health:** `GET /health` reports the deployed commit and which extractor is active
-- **Deployed commit:** `f7011e5` (code); the live value is always shown on `/health` and the home page
+- **Deployed commit:** `ea54e6d` (code); the live value is always shown on `/health` and the home page
 
 ## How it works
 
