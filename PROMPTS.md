@@ -30,7 +30,8 @@ Claude wrote test packets that cover what the brief says to test (outdated polic
 - **Correction case still failing.** "the CGPA in D3 is corrected to 7.3" wasn't parsed as a fact. Added a pattern for "CGPA ... to <number>". → 100/100 on all 10 packets.
 
 ## 8. Live deploy check
-The first live run scored 100/100, but every case reported `extraction_source: heuristic`. The LLM error was being swallowed, so I added an `llm_error` field to the response. It showed the OpenRouter key had a $0 spending limit (HTTP 403). The fix was in the key settings, not in the code; the fallback had kept the endpoint valid the whole time.
+The first live run scored 100/100, but every case reported `extraction_source: heuristic`. The LLM error was being swallowed, so I added an `llm_error` field to the response. It showed the OpenRouter key had a $0 spending limit (HTTP 403). The fallback had kept the endpoint valid the whole time.
+**Me:** Asked to use OpenRouter's free models with the existing key instead of adding credit. **Result:** `OPENAI_MODEL` now takes a comma-separated list sent as OpenRouter's `models` fallback array (GLM 5.3 → Gemma 4 31B → Nemotron 3.5, all `:free`). JSON parsing now also accepts output wrapped in code fences.
 
 ## 9. Explainability
 Added a `reasoning` trace in every response (ignored by the grader) and a home page with a "Run case" box, so a judge can paste a case and see why each record was cited or ignored.

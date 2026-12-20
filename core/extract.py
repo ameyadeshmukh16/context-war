@@ -74,21 +74,36 @@ def _call_llm(question, documents):
     oa_key = os.getenv("OPENAI_API_KEY")
     if oa_key:
         base = os.getenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
-        model = os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini")
+        # comma-separated list: OpenRouter tries them in order (fallback routing)
+        models = [m.strip() for m in os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini").split(",") if m.strip()]
+        body = {
+            "model": models[0],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        if len(models) > 1 and "openrouter" in base:
+            body["models"] = models
         r = httpx.post(
             f"{base}/chat/completions",
             headers={"Authorization": f"Bearer {oa_key}"},
-            json={
-                "model": model,
-                "temperature": 0,
-                "response_format": {"type": "json_object"},
-                "messages": [{"role": "user", "content": prompt}],
-            },
+            json=body,
             timeout=float(os.getenv("LLM_TIMEOUT", "40")),
         )
         r.raise_for_status()
-        return json.loads(r.json()["choices"][0]["message"]["content"])
+        return _parse_json(r.json()["choices"][0]["message"]["content"])
     raise RuntimeError("no LLM key configured")
+
+
+def _parse_json(text):
+    """Tolerate code fences or stray text around the JSON object."""
+    try:
+        return json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        s, e = (text or "").find("{"), (text or "").rfind("}")
+        if s == -1 or e <= s:
+            raise
+        return json.loads(text[s:e + 1])
 
 
 # ---------------- rule-based fallback ----------------

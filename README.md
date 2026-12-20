@@ -11,7 +11,7 @@ Klymb Vibe Code Hackathon 2026, Problem 1: **Which five records, or fewer, prove
 
 The work is split so that the model reads text and code makes every decision.
 
-1. **Extraction (LLM, one call per case).** An LLM via OpenRouter (`openai/gpt-4o-mini` by default) reads the question and all documents and labels each record: final or draft policy, official record, official correction, pending notice, or unofficial message. It extracts requirements (`cgpa >= 7.0`) and facts (`cgpa = 7.2`), and notes which documents a correction replaces. It does not decide eligibility.
+1. **Extraction (LLM, one call per case).** An LLM via OpenRouter (free models with fallback routing in the deployment: `z-ai/glm-5.3:free`, then `google/gemma-4-31b-it:free`, then `nvidia/nemotron-3.5-super-vl:free`) reads the question and all documents and labels each record: final or draft policy, official record, official correction, pending notice, or unofficial message. It extracts requirements (`cgpa >= 7.0`) and facts (`cgpa = 7.2`), and notes which documents a correction replaces. It does not decide eligibility.
 2. **Fallback extraction (rules).** If no key is set or the LLM call fails or times out, a regex parser handles the common record shapes, so the endpoint never goes down.
 3. **Resolution (deterministic Python, `core/resolve.py`).**
    - The non-superseded **final** policy for the asked drive governs. Drafts and other drives' policies are ignored.
@@ -57,7 +57,7 @@ export OPENAI_API_KEY=...          # OpenRouter key; optional, without it the ru
 uvicorn api.index:app --reload
 ```
 
-Environment variables: `OPENAI_API_KEY` (OpenRouter key), `OPENAI_BASE_URL` (default `https://openrouter.ai/api/v1`), `OPENAI_MODEL` (default `openai/gpt-4o-mini`), `LLM_TIMEOUT` (default 40 s). `GEMINI_API_KEY` / `GEMINI_MODEL` are also supported as an alternative provider.
+Environment variables: `OPENAI_API_KEY` (OpenRouter key), `OPENAI_BASE_URL` (default `https://openrouter.ai/api/v1`), `OPENAI_MODEL` (default `openai/gpt-4o-mini`; a comma-separated list uses OpenRouter fallback routing, e.g. `z-ai/glm-5.3:free,google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free`), `LLM_TIMEOUT` (default 40 s). `GEMINI_API_KEY` / `GEMINI_MODEL` are also supported as an alternative provider.
 
 ## Disclosure of pre-built work
 
