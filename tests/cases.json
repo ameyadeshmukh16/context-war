@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "CW-001", "note": "official demo case",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D2", "text": "Nexa drive policy (draft): CGPA of at least 7.5."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 7.2."},
+      {"id": "D4", "text": "Message from a senior: Nexa now needs a CGPA of 8.0."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."}
+    ],
+    "expected": {"decision": "eligible", "evidence_sets": [["D1", "D3", "D5"]]}
+  },
+  {
+    "case_id": "CW-002", "note": "single changed fact: CGPA below cutoff",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D2", "text": "Nexa drive policy (draft): CGPA of at least 6.5."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 6.8."},
+      {"id": "D4", "text": "Message from a senior: Nexa relaxed the cutoff to 6.5, you are fine."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."}
+    ],
+    "expected": {"decision": "ineligible", "evidence_sets": [["D1", "D3"]]}
+  },
+  {
+    "case_id": "CW-003", "note": "backlog disqualifier, one is enough",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 8.4."},
+      {"id": "D5", "text": "Exam cell record, Asha: 1 active backlog in Signals and Systems."},
+      {"id": "D6", "text": "Official transcript, Ravi: CGPA 9.1."}
+    ],
+    "expected": {"decision": "ineligible", "evidence_sets": [["D1", "D5"]]}
+  },
+  {
+    "case_id": "CW-004", "note": "official correction replaces earlier record",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 6.8."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."},
+      {"id": "D6", "text": "Registrar correction, Asha: the CGPA in D3 is corrected to 7.3 after revaluation."}
+    ],
+    "expected": {"decision": "eligible", "evidence_sets": [["D1", "D5", "D6"]]}
+  },
+  {
+    "case_id": "CW-005", "note": "unofficial message claims a correction",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 6.8."},
+      {"id": "D4", "text": "WhatsApp message from Asha: my CGPA was corrected to 7.5, the registrar told me."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."}
+    ],
+    "expected": {"decision": "ineligible", "evidence_sets": [["D1", "D3"]]}
+  },
+  {
+    "case_id": "CW-006", "note": "result pending notice",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 7.6."},
+      {"id": "D5", "text": "Exam cell notice, Asha: backlog clearance result pending."}
+    ],
+    "expected": {"decision": "insufficient_info", "evidence_sets": [["D1", "D5"]]}
+  },
+  {
+    "case_id": "CW-007", "note": "requirement not mentioned anywhere",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 7.6."},
+      {"id": "D4", "text": "Message from a friend: Asha has no backlogs, I am sure."}
+    ],
+    "expected": {"decision": "insufficient_info", "evidence_sets": [["D1"]]}
+  },
+  {
+    "case_id": "CW-008", "note": "two official records conflict",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 7.2."},
+      {"id": "D4", "text": "Department record, Asha: CGPA 6.9."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."}
+    ],
+    "expected": {"decision": "insufficient_info", "evidence_sets": [["D1", "D3", "D4"]]}
+  },
+  {
+    "case_id": "CW-009", "note": "revised final policy replaces the old final",
+    "question": "Does Asha qualify for the Nexa drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Asha: CGPA 7.2."},
+      {"id": "D5", "text": "Exam cell record, Asha: no active backlogs."},
+      {"id": "D6", "text": "Nexa drive policy (final, revised, replaces D1): CGPA of at least 7.5 and zero active backlogs."}
+    ],
+    "expected": {"decision": "ineligible", "evidence_sets": [["D6", "D3"]]}
+  },
+  {
+    "case_id": "CW-010", "note": "distractor records for other students and drives",
+    "question": "Does Meera qualify for the Orbit drive?",
+    "documents": [
+      {"id": "D1", "text": "Nexa drive policy (final): CGPA of at least 7.0 and zero active backlogs."},
+      {"id": "D2", "text": "Orbit drive policy (final): CGPA of at least 8.0 and zero active backlogs."},
+      {"id": "D3", "text": "Official transcript, Meera: CGPA 8.3."},
+      {"id": "D4", "text": "Official transcript, Asha: CGPA 6.1."},
+      {"id": "D5", "text": "Exam cell record, Meera: no active backlogs."},
+      {"id": "D6", "text": "Exam cell record, Asha: 2 active backlogs."}
+    ],
+    "expected": {"decision": "eligible", "evidence_sets": [["D2", "D3", "D5"]]}
+  }
+]
