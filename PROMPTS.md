@@ -1,6 +1,6 @@
 # AI-usage log
 
-Built on 20 Dec 2026 with Claude (Anthropic) as the coding assistant, in one session of about two hours. A full redacted chat export is attached to the submission as well. These are the main decisions and revisions, with who made each one.
+Built on 20 Dec 2026 with Claude (Anthropic) as the coding assistant, in one session of about two hours. The full redacted chat export is in [docs/chat-export.md](docs/chat-export.md). These are the main decisions and revisions, with who made each one.
 
 ## 1. Choosing the problem
 **Me:** Shared all three problem statements and asked which could be built and deployed properly in about two hours.
