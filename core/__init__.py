@@ -1,3 +1,4 @@
+from . import extract as _extract_mod
 from .extract import extract
 from .resolve import resolve, finalize
 
@@ -13,7 +14,10 @@ def answer(case):
     except Exception as exc:  # never fail the contract
         source, decision, evidence, trace = "error", "insufficient_info", [], [f"error: {exc}"]
     decision, evidence = finalize(decision, evidence, docs)
+    meta = {"extraction_source": source, "reasoning": trace}
+    if source == "heuristic" and _extract_mod.LAST_ERROR:
+        meta["llm_error"] = _extract_mod.LAST_ERROR
     return (
         {"case_id": case.get("case_id"), "decision": decision, "evidence": evidence},
-        {"extraction_source": source, "reasoning": trace},
+        meta,
     )

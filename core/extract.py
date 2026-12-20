@@ -180,6 +180,8 @@ def _heuristic(question, documents):
 
 def extract(question, documents):
     """Returns (extraction, source) where source is 'llm' or 'heuristic'."""
+    global LAST_ERROR
+    LAST_ERROR = None
     try:
         data = _call_llm(question, documents)
         ids = {d["id"] for d in documents}
@@ -192,6 +194,12 @@ def extract(question, documents):
                 got += [x for x in h["docs"] if x["id"] not in seen]
             data["docs"] = got
             return data, "llm"
-    except Exception:
-        pass
+        LAST_ERROR = f"LLM returned too few docs ({len(got)}/{len(documents)})"
+    except httpx.HTTPStatusError as exc:
+        LAST_ERROR = f"HTTP {exc.response.status_code}: {exc.response.text[:200]}"
+    except Exception as exc:
+        LAST_ERROR = f"{type(exc).__name__}: {str(exc)[:200]}"
     return _heuristic(question, documents), "heuristic"
+
+
+LAST_ERROR = None

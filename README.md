@@ -2,8 +2,8 @@
 
 Klymb Vibe Code Hackathon 2026, Problem 1: **Which five records, or fewer, prove whether a student qualifies?**
 
-- **Live:** `https://<your-project>.vercel.app` (try-it page at `/`)
-- **API:** `POST https://<your-project>.vercel.app/api/context-war`
+- **Live:** https://context-war-one.vercel.app (try-it page at `/`)
+- **API:** `POST https://context-war-one.vercel.app/api/context-war`
 - **Health:** `GET /health` reports the deployed commit and which extractor is active
 - **Deployed commit:** `<fill in after deploy>` (also shown on `/health` and the home page)
 
@@ -44,7 +44,7 @@ Response:
 ```bash
 pip install -r requirements.txt
 python tests/run_tests.py                          # in-process
-python tests/run_tests.py https://<your-project>.vercel.app   # against the live URL
+python tests/run_tests.py https://context-war-one.vercel.app   # against the live URL
 ```
 
 Result on the rule-based path: 100.0 average over 10 cases.
