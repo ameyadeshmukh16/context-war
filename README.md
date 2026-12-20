@@ -5,7 +5,7 @@ Klymb Vibe Code Hackathon 2026, Problem 1: **Which five records, or fewer, prove
 - **Live:** https://context-war-one.vercel.app (try-it page at `/`)
 - **API:** `POST https://context-war-one.vercel.app/api/context-war`
 - **Health:** `GET /health` reports the deployed commit and which extractor is active
-- **Deployed commit:** `4ee97ea` (code); the live value is always shown on `/health` and the home page
+- **Deployed commit:** `f7011e5` (code); the live value is always shown on `/health` and the home page
 
 ## How it works
 
@@ -47,7 +47,7 @@ python tests/run_tests.py                          # in-process
 python tests/run_tests.py https://context-war-one.vercel.app   # against the live URL
 ```
 
-Result on the rule-based path: 100.0 average over 10 cases.
+Result on the rule-based path: 100.0 average over 10 cases. Live on Vercel with free OpenRouter models: 100.0 average (7 cases extracted by the LLM, 3 fell back to rules after the 20 s `LLM_DEADLINE`).
 
 ## Run locally
 
