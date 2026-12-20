@@ -5,7 +5,7 @@ Klymb Vibe Code Hackathon 2026, Problem 1: **Which five records, or fewer, prove
 - **Live:** https://context-war-one.vercel.app (try-it page at `/`)
 - **API:** `POST https://context-war-one.vercel.app/api/context-war`
 - **Health:** `GET /health` reports the deployed commit and which extractor is active
-- **Deployed commit:** `<fill in after deploy>` (also shown on `/health` and the home page)
+- **Deployed commit:** `4ee97ea` (code); the live value is always shown on `/health` and the home page
 
 ## How it works
 
@@ -22,7 +22,7 @@ The work is split so that the model reads text and code makes every decision.
    - Otherwise → `eligible`, citing the policy and one record per requirement.
 4. **Contract guard.** Evidence is cut down to 1 to 5 distinct IDs that exist in the request, so the response can never be invalid.
 
-The response also carries `extraction_source` and `reasoning` (the grader ignores extra fields), so a reviewer can see why each record was cited or ignored.
+The response also carries `extraction_source`, `reasoning` and, when the fallback was used, `llm_error` (the grader ignores extra fields), so a reviewer can see why each record was cited or ignored.
 
 ## Input / output
 

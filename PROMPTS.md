@@ -29,5 +29,8 @@ Claude wrote test packets that cover what the brief says to test (outdated polic
 - **First run: 50/100.** Every case came back `insufficient_info`. The trace showed the target student was `null`: the question parser looked for lowercase "does" but questions start with "Does". Fixed with a case-insensitive verb match. → 93/100.
 - **Correction case still failing.** "the CGPA in D3 is corrected to 7.3" wasn't parsed as a fact. Added a pattern for "CGPA ... to <number>". → 100/100 on all 10 packets.
 
-## 8. Explainability
+## 8. Live deploy check
+The first live run scored 100/100, but every case reported `extraction_source: heuristic`. The LLM error was being swallowed, so I added an `llm_error` field to the response. It showed the OpenRouter key had a $0 spending limit (HTTP 403). The fix was in the key settings, not in the code; the fallback had kept the endpoint valid the whole time.
+
+## 9. Explainability
 Added a `reasoning` trace in every response (ignored by the grader) and a home page with a "Run case" box, so a judge can paste a case and see why each record was cited or ignored.
