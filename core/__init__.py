@@ -1,3 +1,5 @@
+import re
+
 from . import extract as _extract_mod
 from .extract import extract
 from .resolve import resolve, finalize
@@ -16,7 +18,8 @@ def answer(case):
     decision, evidence = finalize(decision, evidence, docs)
     meta = {"extraction_source": source, "reasoning": trace}
     if source == "heuristic" and _extract_mod.LAST_ERROR:
-        meta["llm_error"] = _extract_mod.LAST_ERROR
+        # strip URLs (provider errors can embed account/key identifiers) before exposing publicly
+        meta["llm_error"] = re.sub(r"https?://\S+", "[link removed]", _extract_mod.LAST_ERROR)
     return (
         {"case_id": case.get("case_id"), "decision": decision, "evidence": evidence},
         meta,
