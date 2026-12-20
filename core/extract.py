@@ -7,6 +7,7 @@ The LLM only reads text. It never decides eligibility: that is done in resolve.p
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 
 import httpx
 
@@ -198,7 +199,14 @@ def extract(question, documents):
     global LAST_ERROR
     LAST_ERROR = None
     try:
-        data = _call_llm(question, documents)
+        # hard wall-clock deadline: OpenRouter keep-alive bytes defeat httpx's per-read timeout
+        pool = ThreadPoolExecutor(max_workers=1)
+        fut = pool.submit(_call_llm, question, documents)
+        pool.shutdown(wait=False)
+        try:
+            data = fut.result(timeout=float(os.getenv("LLM_DEADLINE", "20")))
+        except FutureTimeout:
+            raise TimeoutError("LLM exceeded deadline")
         ids = {d["id"] for d in documents}
         got = [x for x in data.get("docs", []) if x.get("id") in ids]
         if len(got) >= max(1, len(documents) // 2):
